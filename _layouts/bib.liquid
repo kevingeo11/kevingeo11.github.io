@@ -1,0 +1,28 @@
+---
+---
+{% assign link = entry.url %}
+{% if entry.doi %}{% assign link = entry.doi | prepend: 'https://doi.org/' %}{% endif %}
+<article class="paper">
+  <h3><a href="{{ link | escape }}">{{ entry.title | escape }}</a></h3>
+  <div class="authors">
+    {%- assign count = entry.author_array | size -%}
+    {%- assign shown = 3 -%}
+    {%- for author in entry.author_array -%}
+      {%- if author.last == site.last_name and forloop.index > shown -%}
+        {%- assign shown = forloop.index -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if count <= 5 -%}{%- assign shown = count -%}{%- endif -%}
+    {%- for author in entry.author_array limit: shown -%}
+      {% unless forloop.first %}, {% endunless %}{% if author.last == site.last_name %}<strong>{{ author.first }} {{ author.last }}</strong>{% else %}{{ author.first }} {{ author.last }}{% endif %}
+    {%- endfor -%}
+    {%- if count > shown %} et al.{% endif -%}
+  </div>
+  <div class="venue">
+    <em>{% if entry.institution %}{{ entry.institution }} technical report{% elsif entry.eprint %}arXiv preprint{% else %}{{ entry.journal | default: entry.booktitle | escape }}{% endif %}</em>, {{ entry.year }}
+  </div>
+  <div class="paper-links">
+    <a href="{{ link | escape }}">{% if entry.institution %}Report{% else %}Paper{% endif %} ↗</a>
+    <details><summary>BibTeX</summary><pre><code>{{ entry.bibtex | hideCustomBibtex | escape }}</code></pre></details>
+  </div>
+</article>

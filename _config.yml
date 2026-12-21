@@ -1,0 +1,48 @@
+title: Kevin George
+first_name: Kevin
+last_name: George
+description: Kevin George is a PhD student at Chalmers University of Technology working on AI for materials, with a focus on polymers.
+lang: en
+url: https://kevingeo11.github.io
+baseurl: ""
+email: kevinge@chalmers.se
+scholar_url: https://scholar.google.com/citations?user=EbjCNJcAAAAJ&hl=en
+github_url: https://github.com/kevingeo11
+linkedin_url: https://www.linkedin.com/in/kevin-george-08464810a/
+orcid_url: https://orcid.org/0009-0006-4857-665X
+
+theme: al_folio_core
+max_width: 970px
+include: [_pages]
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor, assets/css/main.scss]
+collections:
+  news:
+    output: false
+plugins:
+  - al_folio_core
+  - jekyll-scholar
+  - jekyll-sitemap
+
+scholar:
+  last_name: [George]
+  first_name: [Kevin, K.]
+  source: /_bibliography/
+  bibliography: papers.bib
+  bibliography_template: bib
+  group_by: year
+  group_order: descending
+  sort_by: none
+  query: "@*"
+filtered_bibtex_keywords: [selected]
+
+al_folio:
+  api_version: 1
+  style_engine: tailwind
+  tailwind:
+    version: 4.1.18
+    preflight: false
+    css_entry: assets/tailwind/app.css
+  distill:
+    engine: distillpub-template
+    source: al-org-dev/distill-template#al-folio
+    allow_remote_loader: false

@@ -1,0 +1,187 @@
+@font-face {
+  font-family: Manrope;
+  src: url(../fonts/manrope.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --bg: #fcfbf8;
+  --text: #252624;
+  --muted: #585b59;
+  --accent: #aa452e;
+  --line: #deddd6;
+  --soft: #f3f1ec;
+  --width: 970px;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #1c1c1b;
+  --text: #f6f3eb;
+  --muted: #c4c0bb;
+  --accent: #ff9a79;
+  --line: #43423f;
+  --soft: #292927;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--text); background: var(--bg); font: 500 16px/1.65 Manrope, sans-serif }
+a { color: var(--accent); text-decoration: none; font-weight: 650 }
+a:hover { text-decoration: underline; text-underline-offset: .2em }
+button, summary { cursor: pointer; color: inherit; background: none; border: 0; padding: 0; font: inherit }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+.wrap, .container { width: min(var(--width), 88%); margin-inline: auto }
+.mast { border-bottom: 1px solid var(--line) }
+.mast .wrap, nav, footer, .section-head, .social { display: flex; align-items: center; justify-content: space-between }
+.mast .wrap { height: 74px }
+.brand, .toggle, .social a { display: grid; place-items: center; width: 38px; height: 38px }
+.brand { background: var(--accent); color: var(--bg); font-size: 17px; font-weight: 800; border-radius: 8px; letter-spacing: -.04em }
+nav { gap: clamp(24px, 3.5vw, 46px); font-size: 15px }
+nav a, .toggle, .social a, .paper h3 a { color: inherit }
+nav a { position: relative; font-weight: 650 }
+nav [aria-current], nav a:hover, .toggle:hover, .social a:hover, .paper h3 a:hover { color: var(--accent) }
+nav [aria-current]::after { content: ''; position: absolute; inset: auto 0 -7px; height: 2px; background: currentColor }
+.toggle svg { width: 22px }
+.sun, [data-theme=dark] .moon { display: none }
+[data-theme=dark] .sun { display: block }
+.container { margin-top: clamp(38px, 5vw, 62px); min-height: 73vh }
+h1,h2,h3,p { margin: 0 }
+h1 { font-size: clamp(42px, 5vw, 58px); letter-spacing: -.048em; font-weight: 800; line-height: 1.1 }
+h2 { font-size: 27px; letter-spacing: -.035em; font-weight: 800; line-height: 1.25 }
+h3 { font-size: 18px; letter-spacing: -.018em; line-height: 1.45; font-weight: 750 }
+p + p { margin-top: 1em }
+strong { font-weight: 800 }
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(210px, 22vw, 246px);
+  column-gap: clamp(40px, 6vw, 86px);
+  row-gap: 24px;
+  align-items: start;
+  grid-template-rows: auto 1fr;
+}
+.role, .post-description { font-size: 17px; margin-top: 10px; color: var(--muted) }
+.bio { font-size: 16.5px; line-height: 1.72; text-wrap: pretty }
+aside { grid-area: 1 / 2 / 3; text-align: center; padding-top: 4px }
+aside img { display: block; width: 100%; height: auto; border-radius: 13px }
+.email { display: inline-block; font-size: 14px; margin-top: 13px; font-weight: 650 }
+.social { margin: 5px auto 0; max-width: 196px }
+.social svg { width: 21px; fill: currentColor }
+.areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 40px 0 52px }
+.polymers { background: #faede2 }
+.proteins { background: #e6f2ee }
+.biomedical { background: #eaf0f8 }
+[data-theme=dark] .polymers { background: #392b26 }
+[data-theme=dark] .proteins { background: #1e3433 }
+[data-theme=dark] .biomedical { background: #242f41 }
+.areas a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: inherit;
+  border-radius: 12px;
+  padding: 10px 0 16px;
+  transition: transform .18s;
+}
+.areas img { width: 100%; height: 90px; display: block }
+.areas span { display: flex; justify-content: space-between; align-items: center; padding: 6px 21px 0; font-size: 17px; font-weight: 750; letter-spacing: -.02em }
+.areas span::after { content: '↗'; font: 20px/1 Arial }
+.areas a:hover { transform: translateY(-3px) }
+.areas a:hover, .brand:hover, nav a:hover { text-decoration: none }
+.section-head { border-bottom: 1px solid var(--line); padding-bottom: 16px }
+.section-head a, .external, .print { font-size: 14px; font-weight: 700 }
+ol.bibliography { margin: 0 0 46px; padding: 0; list-style: none }
+.bibliography li { border-bottom: 1px solid var(--line); padding: 22px 0 }
+.paper { position: relative; padding-right: 162px }
+.paper h3 a { font-weight: inherit }
+.authors, .venue { font-size: 14px; color: var(--muted); margin-top: 5px }
+.authors strong { color: var(--text) }
+.venue { margin-top: 2px }
+.paper-links { position: absolute; top: 2px; right: 0; display: flex; gap: 9px; font-size: 13px; font-weight: 700; color: var(--accent) }
+.paper-links a, summary, .print { display: inline-block; line-height: 1.7; padding: 3px 10px; border: 1px solid var(--line); border-radius: 6px }
+summary::-webkit-details-marker { display:none }
+.paper-links a:hover, summary:hover, details[open] summary, .print:hover { background: var(--soft); border-color: var(--accent); text-decoration: none }
+.paper:has(details[open]) { padding-right: 0 }
+.paper:has(details[open]) .paper-links { position: static; margin-top: 12px; flex-wrap: wrap; align-items: start }
+details[open] { display: contents }
+pre { margin: 6px 0 0; background: var(--soft); color: var(--text); width: 100%; padding: 20px; white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 400; border-radius: 8px; user-select: all }
+table { margin-top: 12px; text-align: left; font-size: 15px }
+th { color: var(--muted); white-space: nowrap; padding: 7px 22px 7px 0; vertical-align: top; font-size: 14px }
+td { padding: 6px 0 }
+footer.wrap { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 64px; padding: 25px 0 40px }
+.post { position: relative }
+.post-header { margin-bottom: 34px }
+.post-title { font-size: clamp(36px, 5vw, 48px) }
+.post h2 { margin: 38px 0 14px }
+h2.bibliography { margin-bottom: 0; border-bottom: 1px solid var(--line) }
+.external, .print { position: absolute; top: 12px; right: 0; color: var(--accent) }
+.topic { display: grid; grid-template-columns: 29% 1fr; gap: 40px; border-top: 1px solid var(--line); padding: 36px 0; scroll-margin-top: 25px }
+.topic img { width: 100%; padding: 26px 0; border-radius: 12px }
+.topic h2 { margin-top: 0 }
+.post > article > h3 { margin-top: 24px }
+.post article > h3 + p { color: var(--muted); margin: 4px 0 8px; font-size: 14px }
+.post article > h3 + p + p { margin-top: 0; max-width: 76ch }
+@media (max-width: 850px) {
+  .wrap, .container { width: 91% }
+  .intro { column-gap: 32px; row-gap: 16px }
+  .bio, .role { font-size: 15px }
+  .areas { gap: 12px }
+  .areas span { padding-inline: 14px; font-size: 15px }
+  .topic { gap: 24px }
+}
+@media (max-width: 700px) {
+  .wrap, .container { width: 90% }
+  .mast .wrap { height: 62px }
+  .brand, .toggle { width: 31px; height: 31px; font-size: 14px; border-radius: 6px }
+  nav { gap: 3.4vw; font-size: clamp(12px, 3.3vw, 15px) }
+  .toggle svg { width: 20px }
+  .intro { grid-template-columns: 1fr 30%; gap: 20px 14px; align-items: center }
+  h1 { font-size: clamp(29px, 7.6vw, 43px) }
+  h2 { font-size: 23px }
+  .role { font-size: 14px; line-height: 1.55 }
+  aside { display: contents }
+  aside img { grid-area: 1 / 2; border-radius: 9px }
+  .bio { grid-area: 2 / 1 / 3 / 3 }
+  .email { grid-area: 3 / 1; text-align: left; margin-top: 0; font-size: 13px }
+  .social { grid-area: 3 / 2; margin: 0; justify-self: end; gap: 3px }
+  .social a { width: 32px; height: 34px }
+  .social svg { width: 18px }
+  .areas { grid-template-columns: 1fr; margin: 24px 0 38px; gap: 10px }
+  .areas a { flex-direction: row; align-items: center; padding: 6px 0 }
+  .areas img { width: 42%; height: 58px }
+  .areas span { flex: 1; font-size: 15px; padding: 0 14px 0 6px }
+  .section-head a { font-size: 13px }
+  .paper { padding: 0 }
+  .paper h3 { font-size: 16px }
+  .paper-links { position: static; flex-wrap: wrap; margin-top: 11px }
+  .topic { grid-template-columns: 1fr; gap: 18px; padding: 26px 0 }
+  .topic img { height: 115px; padding: 8px }
+  .external, .print { position: static }
+  .post-header { margin-bottom: 18px }
+  .print { margin-bottom: 14px }
+  th, td { display: block; font-size: 14px }
+  th { padding-bottom: 0 }
+  footer.wrap { flex-wrap: wrap; gap: 5px 16px; font-size: 12px }
+}
+@media (max-width: 365px) {
+  nav { gap: 2.6vw }
+  .social a { width: 27px }
+  .areas span { font-size: 14px }
+  .email { font-size: 12px }
+  .section-head h2 { font-size: 20px }
+}
+@media (prefers-reduced-motion: reduce) { .areas a:hover { transform: none } }
+@media print {
+  .mast, .print, footer.wrap { display: none }
+  body { font-size: 10pt; line-height: 1.32; background: white; color: black }
+  .container { width: 100%; margin-top: 0 }
+  .post-header, .post h2, .post > article > h3 { margin: 10px 0 2px }
+  .post-title { font-size: 24pt }
+  .post h2 { font-size: 15pt }
+  .post h3 { font-size: 12pt }
+  .post article > h3 + p { font-size: 9pt; margin: 0 0 3px }
+  .post article > h3 + p + p { max-width: none }
+  .post ul { margin-block: 4px }
+  .post-description { margin-top: 3px }
+  .post-header { margin-top: 0 }
+  h2,h3,h3 + p { break-after: avoid }
+  p { break-inside: avoid }
+  :root[data-theme=dark] { --text: black; --muted: #333; --accent: #873722; color-scheme: light }
+}

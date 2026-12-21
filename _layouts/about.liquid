@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<section class="intro">
+  <header>
+    <h1>{{ site.first_name }} {{ site.last_name }}</h1>
+    <p class="role">PhD student at <a href="https://www.chalmers.se/en/persons/kevinge/">Chalmers University of Technology</a></p>
+  </header>
+  <aside>
+    <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="Kevin George" width="660" height="660">
+    <a class="email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+    {% include social.liquid %}
+  </aside>
+  <div class="bio">{{ content }}</div>
+</section>
+<section class="areas" aria-label="Research areas">
+  {% for topic in site.data.topics %}
+    <a href="{{ '/research/' | relative_url }}#{{ topic.id }}" class="{{ topic.id }}">
+      <img src="{{ '/assets/img/' | append: topic.id | append: '.svg' | relative_url }}" alt="">
+      <span>{{ topic.title }}</span>
+    </a>
+  {% endfor %}
+</section>
+{% if page.selected_papers %}
+  <section>
+    <div class="section-head"><h2>Selected publications</h2><a href="{{ '/publications/' | relative_url }}">View all →</a></div>
+    {% include selected_papers.liquid %}
+  </section>
+{% endif %}
+{% if page.announcements.enabled %}
+  <section>
+    <div class="section-head"><h2>News</h2></div>
+    {% include news.liquid limit=true %}
+  </section>
+{% endif %}

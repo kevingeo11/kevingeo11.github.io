@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 94" fill="none"><defs>
+<linearGradient id="t" x2="0.3" y2="1"><stop stop-color="#214e5b"/><stop offset=".42" stop-color="#52a39d"/><stop offset=".72" stop-color="#7ac1b2"/><stop offset="1" stop-color="#317e78"/></linearGradient>
+<linearGradient id="b" x2=".8" y2="1"><stop stop-color="#102f43"/><stop offset="1" stop-color="#368883"/></linearGradient>
+<linearGradient id="r" x2="1" y2="0"><stop stop-color="#df8861"/><stop offset=".53" stop-color="#ffc191"/><stop offset="1" stop-color="#c36544"/></linearGradient>
+</defs>
+<path d="M22 48C57 4 41 86 82 76S133 2 185 40S246 90 272 49" stroke="#77a6a2" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M63 41C64 8 85 10 101 24S100 89 144 77S202 2 230 22S247 59 271 40" stroke="#b1674e" stroke-width="3" stroke-linecap="round"/>
+<path d="M137 30Q159 33 177 54T224 76" stroke="#47978b" stroke-width="3"/>
+<path d="M146 64Q189 29 221 28L218 23L240 27L221 41L223 35Q194 36 150 70Z" fill="url(#r)"/>
+<path d="M230 46Q211 40 177 65L183 68L158 74L167 54L170 59Q203 35 232 38Z" fill="url(#b)"/>
+<path d="M183 76Q225 42 248 47L246 41L266 51L245 60L248 54Q229 53 187 81Z" fill="url(#t)"/>
+<g transform="translate(40 49) rotate(-10)"><path transform="translate(13 0)" d="M0 25C10 38 24 -18 29 -15L40 -13C32 -29 20 24 11 27Z" fill="url(#b)"/><path transform="translate(40 0)" d="M0 25C10 38 24 -18 29 -15L40 -13C32 -29 20 24 11 27Z" fill="url(#b)"/><path transform="translate(67 0)" d="M0 25C10 38 24 -18 29 -15L40 -13C32 -29 20 24 11 27Z" fill="url(#b)"/><path transform="translate(94 0)" d="M0 25C10 38 24 -18 29 -15L40 -13C32 -29 20 24 11 27Z" fill="url(#b)"/><path transform="translate(0 0)" d="M0 -12C12 -24 13 40 26 26L37 20C23 31 25 -27 11 -16Z" fill="url(#t)"/><path transform="translate(27 0)" d="M0 -12C12 -24 13 40 26 26L37 20C23 31 25 -27 11 -16Z" fill="url(#t)"/><path transform="translate(54 0)" d="M0 -12C12 -24 13 40 26 26L37 20C23 31 25 -27 11 -16Z" fill="url(#t)"/><path transform="translate(81 0)" d="M0 -12C12 -24 13 40 26 26L37 20C23 31 25 -27 11 -16Z" fill="url(#t)"/><path transform="translate(108 0)" d="M0 -12C12 -24 13 40 26 26L37 20C23 31 25 -27 11 -16Z" fill="url(#t)"/></g></svg>

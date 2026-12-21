@@ -1,0 +1,14 @@
+---
+layout: page
+title: Research
+permalink: /research/
+nav: true
+nav_order: 2
+description: My PhD research and earlier work in computational biology.
+---
+{% for topic in site.data.topics %}
+<section id="{{ topic.id }}" class="topic">
+  <img class="{{ topic.id }}" src="{{ '/assets/img/' | append: topic.id | append: '.svg' | relative_url }}" alt="">
+  <div><h2>{{ topic.title }}</h2>{{ topic.text | markdownify }}</div>
+</section>
+{% endfor %}

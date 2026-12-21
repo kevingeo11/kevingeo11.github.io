@@ -1,0 +1,11 @@
+<script>
+  const toggle = document.querySelector('.toggle');
+  const root = document.documentElement;
+  toggle.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+  toggle.onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    toggle.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  };
+  document.querySelectorAll('.print').forEach(button => button.onclick = () => window.print());
+</script>

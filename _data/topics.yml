@@ -1,0 +1,22 @@
+- id: polymers
+  title: AI for polymers
+  text: |
+    Two polymers can share the same building blocks but have very different properties. How much can we learn from the order of those building blocks and the way they connect?
+
+    My PhD at the [AI Lab for Molecular Engineering](https://ailab.bio/) focuses on machine learning for polymer materials. I’m interested in how we represent these structures for a model and how those representations help us predict material properties.
+- id: proteins
+  title: Protein design
+  text: |
+    In my master’s research at Saarland University, I used generative models to design parts of large enzymes called non-ribosomal peptide synthetases. These enzymes assemble peptides one building block at a time.
+
+    I worked with experimental collaborators to test whether the designed domains could carry those building blocks. We used the results to guide the next round of designs.
+
+    [Read our paper in Nature Communications](https://doi.org/10.1038/s41467-026-77963-6)
+- id: biomedical
+  title: Biomedical AI
+  text: |
+    At DFKI, I studied how biological knowledge can guide neural networks for cardiovascular risk prediction. I used known biological pathways to decide which connections to include in a network trained on genetic and clinical data.
+
+    I also worked on BioDisco, a system that proposes biological hypotheses and revises them using feedback and evidence from the scientific literature.
+
+    [Read the BioDisco preprint](https://arxiv.org/abs/2508.01285)
